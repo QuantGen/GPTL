@@ -5,7 +5,7 @@
     Performs Gradient Descent with Early Stopping, taking sufficient statistics as inputs.
 }
 \usage{
-GD(XX, Xy, b=NULL, nIter = 10, learningRate = 1/50, lambda = 0,
+GD(XX, Xy, b=NULL, nIter = 100, learningRate = 1/50, lambda = 0,
    returnPath = FALSE, verbose=TRUE)
 }
 \arguments{
