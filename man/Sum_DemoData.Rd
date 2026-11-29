@@ -11,7 +11,7 @@ We split the data set into two subgroups (source group - 346 samples, target gro
 serving the illustration of the three TL-PGS methods.
 
 We estimated prior effects from the source group using a Bayesian shrinkage estimation method 
-(a Bayesian model with a Gaussian prior centered at zero, model ‘BRR’ in the BGLR R-package). 
+(a Bayesian model with a Gaussian prior centered at zero, model `BRR' in the BGLR R-package). 
   
 We split the target group into (i) a training set (n=53), (ii) a calibration set (n=50), and (iii) a 
 testing set (n=150). We conducted GWAS and derived LD matrix using the training set.
