@@ -10,7 +10,7 @@ GDXy=function(X,y,centerX=TRUE,scaleX=FALSE,earlyStop=FALSE,pctChangeRSS=0.02,..
     if(earlyStop){
         B=GD.Auto.RSS(XX=XX,Xy=Xy,pctChangeRSS=pctChangeRSS,...)
     }else{
-        B=GD(XX=XX,Xy=Xy,...)
+        B=GD.SS(XX=XX,Xy=Xy,...)
     }
     return(B)
 }
