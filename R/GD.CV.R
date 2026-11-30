@@ -1,31 +1,54 @@
+GD.CV=function(X,y,nTst=round(nrow(X)*0.2),
+                   scaleX=FALSE,centerX=TRUE,
+                   learningRate=1/30,nRep=10,nIter=100,
+                   b=NULL,useSS=FALSE,
+                   seed=sample(1000:30000,1),...){
 
-GD.CV=function(X,y,nTst=round(nrow(X)*0.2),nRep=10,nIter=100,seed=NULL,b=rep(0,ncol(X)),...){
-	if(!is.null(seed)){ set.seed(seed) }
+    set.seed(seed)
+    n=nrow(X)
+    p=ncol(X)
+    nTrn=n-nTst
+    if(is.null(b)){
+        b=rep(0,p)
+        names(b)=colnames(X)
+    }
 
-	COR=matrix(nrow=nRep,ncol=nIter)
-	set.seed(seed)
-	n=nrow(X)
-	p=ncol(X)
+    COR=matrix(nrow=nRep,ncol=nIter)
 
-	if(!exists('b')){
-		b=rep(0,p)
-		names(b)=colnames(X)
-	}
+    for(i in 1:nRep){
+        tst=sample(1:n,size=nTst)
+        trn=(1:n)[-tst]
+        XTRN=X[trn,,drop=FALSE]
 
-	for(i in 1:nRep){
-		tst=sample(1:n,size=nTst)
-		trn=(1:n)[-tst]
+        if(useSS){
+            B=GDXy(X=XTRN,y=y[trn],centerX=centerX,scaleX=scaleX,nIter=nIter,
+                   b=b,learningRate=learningRate,returnPath=TRUE,...)
+        }else{
+            B=GDXy2(X=XTRN,y=y[trn],centerX=centerX,scaleX=scaleX,nIter=nIter,
+                    b=b,learningRate=learningRate,returnPath=TRUE,...)
+        }
 
-		B=GDXy(X=X[trn,],y=y[trn],nIter=nIter+1,b=b,returnPath=TRUE,...)[,-1]
-		for(j in 1:nIter){
-			COR[i,j]=cor(y[tst],X[tst,]%*%B[,j])
-		}
-	}
-	
-	COR=data.frame(nIter=1:nIter,Cor=colMeans(COR),SD=apply(FUN=sd,X=COR,MARGIN=2))
-	nOptim=which.max(COR$Cor)
-	b=GDXy(X=X,y=y,nIter=nOptim+1,b=b,...)
-	
-	return(list(b=b,nOptim=nOptim,COR=COR))
+        XTST=X[tst,,drop=FALSE]
+        yTST=y[tst]
+        if(scaleX){ # use training SDs; centering is irrelevant for correlation
+            sdTrn=apply(XTRN,2,sd) #scaling with training SDs
+            sdTrn[sdTrn==0]=1
+            XTST=sweep(XTST,2,sdTrn,"/")
+        }
+
+        YHat=XTST%*%B
+        COR[i,]=apply(YHat,2,cor,y=yTST)
+    }
+
+	COR=data.frame(nIter=1:nIter,
+                   Cor=colMeans(COR,na.rm=TRUE),
+                   SD=apply(COR,2,sd,na.rm=TRUE))
+
+    # optimal stopping scales ~linearly with training sample size
+    suggestedES=ceiling(which.max(COR$Cor)*n/nTrn)
+
+#    if(suggestedES>nIter){warning("The optimal early stopping may be higher than the maximun number of cycles (nIter) run.") }
+
+    #return(list(suggestedES=suggestedES,usedSS=useSS,COR=COR,seed=seed))
+    return(COR)
 }
-
