@@ -11,18 +11,19 @@ Please cite [Wu et. al](https://doi.org/10.1038/s41467-026-68696-7) for the GPTL
 
 ## Installation
 
-- Install the package from GitHub
+#### Install the package from GitHub**
 
 ```R
 # install.packages("remotes")
 remotes::install_github("QuantGen/GPTL")
 ```
+#### Installing using binaries**
 
-- Installing using files
+Installation from GitHub directly requires that the user has the required compilers installed. If direct installation from GitHub fails because you lack such compilers, you can install the package from the binary files
 
-Installation from github directly requires that the user has the required compiler installed. If direct installation from GitHub fails you can install the package from files
+**First**, download OS specific per-compiled files from [here](https://github.com/QuantGen/GPTL/actions/runs/46479227390#artifacts).
 
-Download OS specific per-compiled files from [here](https://github.com/QuantGen/GPTL/actions/runs/46479227390#artifacts).
+**Second**, use the binary option in `install.pacakges()`.
 
 ```r 
  install.packages("path/to/package_file.zip", repos = NULL, type = "binary")
