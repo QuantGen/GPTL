@@ -18,6 +18,19 @@ Please cite [Wu et. al](https://doi.org/10.1038/s41467-026-68696-7) for the GPTL
 remotes::install_github("QuantGen/GPTL")
 ```
 
+- Installing using files
+
+Installation from github directly requires that the user has the required compiler installed. If direct installation from GitHub fails you can install the package from files
+
+Download files for [Linux](), [Mac]() or [Windows](sha256:e9b70898c6c16ce030ebbbb0a5bd377a8ee843bebdff878033276363899ddfe5)
+
+```r
+
+
+# For pre-compiled binary files (.zip on Windows or .tgz on macOS)
+install.packages("path/to/package_file.zip", repos = NULL, type = "binary")
+
+```
 ## Using GPTL   
    
 GPTL offers three polygenic score methods using Transfer Learning (TL). The functions `GD()`, `PR()`, and `BMM()` implement Gradient Descent with Early Stopping, Penalized Regression, and Bayesian Mixture model, respectively.
