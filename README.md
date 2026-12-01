@@ -22,14 +22,10 @@ remotes::install_github("QuantGen/GPTL")
 
 Installation from github directly requires that the user has the required compiler installed. If direct installation from GitHub fails you can install the package from files
 
-Download files for [Linux](), [Mac]() or [Windows](sha256:e9b70898c6c16ce030ebbbb0a5bd377a8ee843bebdff878033276363899ddfe5)
+Download OS specific per-compiled files from [here](https://github.com/QuantGen/GPTL/actions/runs/46479227390#artifacts).
 
-```r
-
-
-# For pre-compiled binary files (.zip on Windows or .tgz on macOS)
-install.packages("path/to/package_file.zip", repos = NULL, type = "binary")
-
+```r 
+ install.packages("path/to/package_file.zip", repos = NULL, type = "binary")
 ```
 ## Using GPTL   
    
