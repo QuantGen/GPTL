@@ -21,10 +21,21 @@ GD.CV=function(X,y,nTst=round(nrow(X)*0.2),
         XTRN=X[trn,,drop=FALSE]
 
         if(useSS){
-            B=GDXy(X=XTRN,y=y[trn],centerX=centerX,scaleX=scaleX,nIter=nIter,
-                   b=b,learningRate=learningRate,returnPath=TRUE,...)
+
+	    #B=GDXy(X=XTRN,y=y[trn],centerX=centerX,scaleX=scaleX,nIter=nIter,
+            #       b=b,learningRate=learningRate,returnPath=TRUE,...)
+
+	    XTRN=scale(XTRN, center=centerX, scale=scaleX)
+            yTRN=scale(y[trn], center=TRUE)
+            XTRNXTRN=crossprod(XTRN)
+            XTRNyTRN=crossprod(XTRN,yTRN)
+            B=GD.SS(XX=XTRNXTRN,Xy=XTRNyTRN,nIter=nIter, 
+                    b=b,learningRate=learningRate,returnPath=TRUE,...)
+
         }else{
-            B=GDXy2(X=XTRN,y=y[trn],centerX=centerX,scaleX=scaleX,nIter=nIter,
+            #B=GDXy2(X=XTRN,y=y[trn],centerX=centerX,scaleX=scaleX,nIter=nIter,
+            #        b=b,learningRate=learningRate,returnPath=TRUE,...)
+            B=GD.data(X=XTRN,y=y[trn],centerX=centerX,scaleX=scaleX,nIter=nIter,
                     b=b,learningRate=learningRate,returnPath=TRUE,...)
         }
 
@@ -47,7 +58,7 @@ GD.CV=function(X,y,nTst=round(nrow(X)*0.2),
     # optimal stopping scales ~linearly with training sample size
     suggestedES=ceiling(which.max(COR$Cor)*n/nTrn)
 
-#    if(suggestedES>nIter){warning("The optimal early stopping may be higher than the maximun number of cycles (nIter) run.") }
+    #if(suggestedES>nIter){warning("The optimal early stopping may be higher than the maximun number of cycles (nIter) run.") }
 
     #return(list(suggestedES=suggestedES,usedSS=useSS,COR=COR,seed=seed))
     return(COR)
