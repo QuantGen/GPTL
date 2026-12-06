@@ -1,7 +1,9 @@
 # A function to perform Grad. Desc. that takes X and y, instead of XX and Xy
 
-GD.data<-function(X,y,b=NULL,learningRate=1/50,nIter=100,centerX=TRUE,scaleX=FALSE,
-               pctChangeRSS=0.02,earlyStop=FALSE,returnPath=FALSE,verbose=FALSE){
+GD.data<-function(X,y,b=NULL,learningRate=1/50,nIter=100, returnPath=FALSE, verbose=TRUE, 
+               centerX=TRUE,scaleX=FALSE,
+               pctChangeRSS=0.02,earlyStop=FALSE)
+{
    
    p=ncol(X)
    X=scale(X,center=centerX,scale=scaleX)
