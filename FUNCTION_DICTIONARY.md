@@ -96,26 +96,26 @@ being developed.
 
 | Function | Historical purpose | Source |
 |---|---|---|
-| `PR_TEST` | Experimental penalized-regression implementation. | [`archive/PR_TEST.R`](archive/PR_TEST.R) |
-| `PR_lambdah2` | Earlier penalized-regression implementation over a lambda grid. | [`archive/PR_archive.R`](archive/PR_archive.R) |
-| `PR.ld` | Earlier penalized-regression workflow starting from LD and GWAS data. | [`archive/PR_archive.R`](archive/PR_archive.R) |
-| `PR1` | Earlier sufficient-statistics penalized-regression implementation. | [`archive/PR_archive.R`](archive/PR_archive.R) |
-| `LASSO.CD1` | Early coordinate-descent lasso implementation. | [`archive/LASSO.R`](archive/LASSO.R) |
-| `LASSO` | Earlier lasso fitting implementation. | [`archive/LASSO.R`](archive/LASSO.R) |
-| `LASSO.CD` | Coordinate-descent lasso implementation. | [`archive/LASSO.R`](archive/LASSO.R) |
-| `LASSO.GS2` | Gauss-Seidel-style lasso implementation. | [`archive/LASSO.R`](archive/LASSO.R) |
-| `OLS` | Ordinary least-squares solver based on sufficient statistics. | [`archive/LASSO.R`](archive/LASSO.R) |
-| `RIDGE.CD` | Coordinate-descent ridge implementation. | [`archive/RIDGE_CD.R`](archive/RIDGE_CD.R) |
-| `RR` | Earlier ridge-regression wrapper with optional shrinkage toward `b0`. | [`archive/RR.R`](archive/RR.R) |
-| `WSS` | Pools weighted sufficient statistics from multiple studies or groups. | [`archive/WSS.R`](archive/WSS.R) |
+| `PR_TEST` | Experimental penalized-regression implementation. | [`inst/archive/PR_TEST.R`](inst/archive/PR_TEST.R) |
+| `PR_lambdah2` | Earlier penalized-regression implementation over a lambda grid. | [`inst/archive/PR_archive.R`](inst/archive/PR_archive.R) |
+| `PR.ld` | Earlier penalized-regression workflow starting from LD and GWAS data. | [`inst/archive/PR_archive.R`](inst/archive/PR_archive.R) |
+| `PR1` | Earlier sufficient-statistics penalized-regression implementation. | [`inst/archive/PR_archive.R`](inst/archive/PR_archive.R) |
+| `LASSO.CD1` | Early coordinate-descent lasso implementation. | [`inst/archive/LASSO.R`](inst/archive/LASSO.R) |
+| `LASSO` | Earlier lasso fitting implementation. | [`inst/archive/LASSO.R`](inst/archive/LASSO.R) |
+| `LASSO.CD` | Coordinate-descent lasso implementation. | [`inst/archive/LASSO.R`](inst/archive/LASSO.R) |
+| `LASSO.GS2` | Gauss-Seidel-style lasso implementation. | [`inst/archive/LASSO.R`](inst/archive/LASSO.R) |
+| `OLS` | Ordinary least-squares solver based on sufficient statistics. | [`inst/archive/LASSO.R`](inst/archive/LASSO.R) |
+| `RIDGE.CD` | Coordinate-descent ridge implementation. | [`inst/archive/RIDGE_CD.R`](inst/archive/RIDGE_CD.R) |
+| `RR` | Earlier ridge-regression wrapper with optional shrinkage toward `b0`. | [`inst/archive/RR.R`](inst/archive/RR.R) |
+| `WSS` | Pools weighted sufficient statistics from multiple studies or groups. | [`inst/archive/WSS.R`](inst/archive/WSS.R) |
 
 ### Miscellaneous utilities
 
 | Function | Historical purpose | Source |
 |---|---|---|
-| `nextBlock` | Finds the next block boundary while allowing a specified number of gaps. | [`misc/getBlock.R`](misc/getBlock.R) |
-| `findBlocks` | Finds candidate blocks from an LD or relationship matrix using a threshold and maximum gap. | [`misc/getBlock.R`](misc/getBlock.R) |
-| `mergeBlocks` | Merges or filters candidate blocks according to a minimum block size. | [`misc/getBlock.R`](misc/getBlock.R) |
+| `nextBlock` | Finds the next block boundary while allowing a specified number of gaps. | [`inst/misc/getBlock.R`](inst/misc/getBlock.R) |
+| `findBlocks` | Finds candidate blocks from an LD or relationship matrix using a threshold and maximum gap. | [`inst/misc/getBlock.R`](inst/misc/getBlock.R) |
+| `mergeBlocks` | Merges or filters candidate blocks according to a minimum block size. | [`inst/misc/getBlock.R`](inst/misc/getBlock.R) |
 
 ## Archived/developing parameter variants
 
