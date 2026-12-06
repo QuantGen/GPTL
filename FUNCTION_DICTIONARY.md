@@ -84,13 +84,13 @@ being developed.
 |---|---|---|
 | `GD.CV.ES` | Gradient descent with early stopping based on prediction correlation on a supplied test set. | [`inst/archive/GD.CV.ES.R`](inst/archive/GD.CV.ES.R) |
 | `GD.ES.CV.SS` | Early-stopping gradient descent using one train/test split while building sufficient statistics from the training data. | [`inst/archive/GD.ES.CV.SS.R`](inst/archive/GD.ES.CV.SS.R) |
-| `GD.CV` | Earlier fold-based cross-validation implementation with configurable accuracy function and lambda values. | [`archive/GD.CV.R`](archive/GD.CV.R) |
-| `GD.Full` | Earlier full gradient-descent implementation using sufficient statistics. | [`archive/GD.Full.R`](archive/GD.Full.R) |
-| `GD.ld` | Earlier gradient descent workflow starting from LD and GWAS data. | [`archive/GD_archive.R`](archive/GD_archive.R) |
-| `GD.R` | Earlier dense gradient-descent implementation. | [`archive/GD_archive.R`](archive/GD_archive.R) |
-| `GD0` | Earlier gradient-descent variant with explicit prior and shrinkage controls. | [`archive/GD_archive.R`](archive/GD_archive.R) |
-| `GD1` | Earlier gradient-descent variant. | [`archive/GD_archive.R`](archive/GD_archive.R) |
-| `GD_sparse` | Earlier sparse gradient-descent variant. | [`archive/GD_archive.R`](archive/GD_archive.R) |
+| `GD.CV` | Earlier fold-based cross-validation implementation with configurable accuracy function and lambda values. | [`inst/archive/GD.CV.R`](inst/archive/GD.CV.R) |
+| `GD.Full` | Earlier full gradient-descent implementation using sufficient statistics. | [`inst/archive/GD.Full.R`](inst/archive/GD.Full.R) |
+| `GD.ld` | Earlier gradient descent workflow starting from LD and GWAS data. | [`inst/archive/GD_archive.R`](inst/archive/GD_archive.R) |
+| `GD.R` | Earlier dense gradient-descent implementation. | [`inst/archive/GD_archive.R`](inst/archive/GD_archive.R) |
+| `GD0` | Earlier gradient-descent variant with explicit prior and shrinkage controls. | [`inst/archive/GD_archive.R`](inst/archive/GD_archive.R) |
+| `GD1` | Earlier gradient-descent variant. | [`inst/archive/GD_archive.R`](inst/archive/GD_archive.R) |
+| `GD_sparse` | Earlier sparse gradient-descent variant. | [`inst/archive/GD_archive.R`](inst/archive/GD_archive.R) |
 
 ### Penalized-regression and solver experiments
 
