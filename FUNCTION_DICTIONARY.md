@@ -29,8 +29,6 @@ that their old interfaces or results remain compatible with the active API.
 | `PR` | Fits penalized regression with shrinkage toward prior effects; `alpha=0` is ridge and `alpha=1` is lasso. | `XX`, `Xy`, `b`, `lambda`, `alpha`; returns penalized-effect paths and convergence information. | [`R/PR.R`](R/PR.R) |
 | `BMM` | Gibbs sampler for Bayesian transfer learning with a finite mixture prior. | `XX`, `Xy`, prior matrix `B`, `my`, `vy`, `n`, and MCMC/prior controls; returns posterior effects and variance summaries. | [`R/BMM.R`](R/BMM.R) |
 | `GD.CV` | Repeated random train/test evaluation of gradient descent using prediction correlation. | Individual-level `X`, `y`, split controls, and GD arguments; returns a correlation matrix over repetitions and iterations. | [`R/GD.CV.R`](R/GD.CV.R) |
-| `GD.CV.ES` | Gradient descent with early stopping based on prediction correlation on a supplied test set. | `X_trn`, `y_trn`, `X_tst`, `y_tst`; returns the selected effect estimate and stopping iteration. | [`R/GD.CV.ES.R`](R/GD.CV.ES.R) |
-| `GD.ES.CV.SS` | Early-stopping gradient descent using one train/test split while building sufficient statistics from the training data. | `X`, `y`, training indices `trn`, preprocessing and GD controls; returns fitted effects and stopping information. | [`R/GD.ES.CV.SS.R`](R/GD.ES.CV.SS.R) |
 | `getSS` | Aligns LD, GWAS, and optional prior data by variant ID and constructs sufficient statistics. | `ld`, `gwas`, optional `B`; returns `XX`, `Xy`, effective `n`, and optionally aligned `B`. | [`R/getSS.R`](R/getSS.R) |
 | `getCor` | Computes prediction correlation from sufficient statistics and one or more effect vectors. | `XX`, `Xy`, `yy`, `B`; returns one correlation per effect vector. | [`R/getCor.R`](R/getCor.R) |
 | `fitLSYS` | Wrapper around the compiled Gauss-Seidel solver for a linear system. | `C`, `rhs`, initial `b`, active indices, `RSS`, `maxIter`, `tol`; returns updated `b` and `RSS`. | [`R/fitLSYS.R`](R/fitLSYS.R) |
@@ -84,6 +82,8 @@ being developed.
 
 | Function | Historical purpose | Source |
 |---|---|---|
+| `GD.CV.ES` | Gradient descent with early stopping based on prediction correlation on a supplied test set. | `X_trn`, `y_trn`, `X_tst`, `y_tst`; returns the selected effect estimate and stopping iteration. | [`R/GD.CV.ES.R`](R/GD.CV.ES.R) |
+| `GD.ES.CV.SS` | Early-stopping gradient descent using one train/test split while building sufficient statistics from the training data. | `X`, `y`, training indices `trn`, preprocessing and GD controls; returns fitted effects and stopping information. | [`R/GD.ES.CV.SS.R`](R/GD.ES.CV.SS.R) |
 | `GD.CV` | Earlier fold-based cross-validation implementation with configurable accuracy function and lambda values. | [`archive/GD.CV.R`](archive/GD.CV.R) |
 | `GD.Full` | Earlier full gradient-descent implementation using sufficient statistics. | [`archive/GD.Full.R`](archive/GD.Full.R) |
 | `GD.ld` | Earlier gradient descent workflow starting from LD and GWAS data. | [`archive/GD_archive.R`](archive/GD_archive.R) |
