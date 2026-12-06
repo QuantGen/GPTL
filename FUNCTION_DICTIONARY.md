@@ -56,8 +56,8 @@ being developed.
 
 | Function | Purpose | Source |
 |---|---|---|
-| `GD.Auto.RSS` | Gradient descent with automatic stopping based on relative RSS change. | [`developing/GD.Auto.RSS.R`](inst/developing/GD.Auto.RSS.R) |
-| `GD.Auto.ErrVar` | Gradient descent with stopping diagnostics based on estimated error variance and its change. | [`developing/GD.Auto.ErrVar.R`](inst/developing/GD.Auto.ErrVar.R) |
+| `GD.Auto.RSS` | Gradient descent with automatic stopping based on relative RSS change. | [`inst/developing/GD.Auto.RSS.R`](inst/developing/GD.Auto.RSS.R) |
+| `GD.Auto.ErrVar` | Gradient descent with stopping diagnostics based on estimated error variance and its change. | [`inst/developing/GD.Auto.ErrVar.R`](inst/developing/GD.Auto.ErrVar.R) |
 
 ## Archived functions
 
@@ -65,18 +65,18 @@ being developed.
 
 | Function | Historical purpose | Source |
 |---|---|---|
-| `BMM_Block` | Fits `BMM` separately over LD blocks and combines the results. | [`archive/BMM_Block.R`](archive/BMM_Block.R) |
-| `get_block_ids` | Identifies contiguous blocks in a sparse matrix. | [`archive/BMM_Block.R`](archive/BMM_Block.R) |
-| `BMM_SCALES` | Experimental Bayesian mixture model with prior-specific scales. | [`archive/BMM_SCALES.R`](archive/BMM_SCALES.R) |
-| `linearIndex` | Converts a matrix row/column position to a linear index. | [`archive/BMM_SCALES.R`](archive/BMM_SCALES.R) |
-| `getVarB` | Computes component-specific effect variances using prior scales and assignments. | [`archive/BMM_SCALES.R`](archive/BMM_SCALES.R) |
-| `BMM.ld` | Earlier BMM workflow that reconstructs sufficient statistics directly from LD and GWAS inputs. | [`archive/BMM_archive.R`](archive/BMM_archive.R) |
-| `BMM1` | Earlier sufficient-statistics BMM implementation. | [`archive/BMM_archive.R`](archive/BMM_archive.R) |
-| `BMM_old` | Older Gibbs-sampling implementation using `C`, `rhs`, and `B0`. | [`archive/BMM_old.R`](archive/BMM_old.R) |
-| `BMM_old2` | Intermediate Gibbs-sampling implementation with thinning and mixture controls. | [`archive/BMM_old2.R`](archive/BMM_old2.R) |
-| `rDirichlet` | Archived Dirichlet sampler used by older BMM implementations. | [`archive/BMM_archive.R`](archive/BMM_archive.R), [`archive/BMM_old.R`](archive/BMM_old.R), [`archive/BMM_old2.R`](archive/BMM_old2.R) |
-| `which.first` | Archived helper for selecting the first matching component. | [`archive/BMM_archive.R`](archive/BMM_archive.R), [`archive/BMM_old2.R`](archive/BMM_old2.R) |
-| `sampleComp` | Archived R mixture-component sampler. | [`archive/BMM_archive.R`](archive/BMM_archive.R), [`archive/BMM_old2.R`](archive/BMM_old2.R) |
+| `BMM_Block` | Fits `BMM` separately over LD blocks and combines the results. | [`inst/archive/BMM_Block.R`](inst/archive/BMM_Block.R) |
+| `get_block_ids` | Identifies contiguous blocks in a sparse matrix. | [`inst/archive/BMM_Block.R`](inst/archive/BMM_Block.R) |
+| `BMM_SCALES` | Experimental Bayesian mixture model with prior-specific scales. | [`inst/archive/BMM_SCALES.R`](inst/archive/BMM_SCALES.R) |
+| `linearIndex` | Converts a matrix row/column position to a linear index. | [`inst/archive/BMM_SCALES.R`](inst/archive/BMM_SCALES.R) |
+| `getVarB` | Computes component-specific effect variances using prior scales and assignments. | [`inst/archive/BMM_SCALES.R`](inst/archive/BMM_SCALES.R) |
+| `BMM.ld` | Earlier BMM workflow that reconstructs sufficient statistics directly from LD and GWAS inputs. | [`inst/archive/BMM_archive.R`](inst/archive/BMM_archive.R) |
+| `BMM1` | Earlier sufficient-statistics BMM implementation. | [`inst/archive/BMM_archive.R`](inst/archive/BMM_archive.R) |
+| `BMM_old` | Older Gibbs-sampling implementation using `C`, `rhs`, and `B0`. | [`inst/archive/BMM_old.R`](inst/archive/BMM_old.R) |
+| `BMM_old2` | Intermediate Gibbs-sampling implementation with thinning and mixture controls. | [`inst/archive/BMM_old2.R`](inst/archive/BMM_old2.R) |
+| `rDirichlet` | Archived Dirichlet sampler used by older BMM implementations. | [`inst/archive/BMM_archive.R`](inst/archive/BMM_archive.R), [`inst/archive/BMM_old.R`](inst/archive/BMM_old.R), [`inst/archive/BMM_old2.R`](inst/archive/BMM_old2.R) |
+| `which.first` | Archived helper for selecting the first matching component. | [`inst/archive/BMM_archive.R`](inst/archive/BMM_archive.R), [`inst/archive/BMM_old2.R`](inst/archive/BMM_old2.R) |
+| `sampleComp` | Archived R mixture-component sampler. | [`inst/archive/BMM_archive.R`](inst/archive/BMM_archive.R), [`inst/archive/BMM_old2.R`](inst/archive/BMM_old2.R) |
 
 ### Gradient-descent experiments
 
