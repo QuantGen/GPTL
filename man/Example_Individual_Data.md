@@ -1,13 +1,13 @@
 ### GPTL using individual genetype and phenotype data
 
-In the following example, we use a demo data set (see this [link](https://github.com/QuantGen/GPTL/blob/main/man/DemoData_Preparation.md) for more details) to illustrate how to construct Polygenic Scores (PGS) using GPTL when one has access to individual (genotype and phenotype) data.
+In the following example, we use a demo data set (see this [link](https://github.com/QuantGen/GPTL/blob/development/man/DemoData_Preparation.md) for more details) to illustrate how to construct Polygenic Scores (PGS) using GPTL when one has access to individual (genotype and phenotype) data.
 
 A complete pipleine may include:
 
- 1. [Loading the data](https://github.com/QuantGen/GPTL/blob/main/man/Example_Individual_Data.md#1-data-loading).
- 2. [Estimating effects in the source population](https://github.com/QuantGen/GPTL/blob/main/man/Example_Individual_Data.md#2-estimating-effects-in-the-source-population). This may not be needed if one uses a pre-trained PGS as prior information.
- 3. [Estimating PGS using GPTL](https://github.com/QuantGen/GPTL/blob/main/man/Example_Individual_Data.md#3-pgs-estimation-using-gptl). This includes calibrating model parameters, which is not strictly needed but it is a useful benchmark.
- 4. [Evaluating PGS prediction accuracy](https://github.com/QuantGen/GPTL/blob/main/man/Example_Individual_Data.md#4-prediction-accuracy-summary).
+ 1. [Loading the data](https://github.com/QuantGen/GPTL/blob/development/man/Example_Individual_Data.md#1-data-loading).
+ 2. [Estimating effects in the source population](https://github.com/QuantGen/GPTL/blob/development/man/Example_Individual_Data.md#2-estimating-effects-in-the-source-population). This may not be needed if one uses a pre-trained PGS as prior information.
+ 3. [Estimating PGS using GPTL](https://github.com/QuantGen/GPTL/blob/development/man/Example_Individual_Data.md#3-pgs-estimation-using-gptl). This includes calibrating model parameters, which is not strictly needed but it is a useful benchmark.
+ 4. [Evaluating PGS prediction accuracy](https://github.com/QuantGen/GPTL/blob/development/man/Example_Individual_Data.md#4-prediction-accuracy-summary).
 
 #### 1. Data Loading
 
@@ -84,7 +84,7 @@ plot(Cors_GDES, xlab='iteration', ylab='Prediction Corr.', pch=20, type='o');abl
 ```
 
 <p align="left">
-    <img src="https://github.com/QuantGen/GPTL/blob/main/man/plots/E1_GDES.png" alt="Description" width="400">
+    <img src="https://github.com/QuantGen/GPTL/blob/development/man/plots/E1_GDES.png" alt="Description" width="400">
 </p>
 
 We then re-estimate the PGS effects using both the training and calibrating sets, with the optimal shrinkage parameter, and evaluate the final prediction accuracy in the testing set.
@@ -133,7 +133,7 @@ plot(x=log(fm_PR$lambda), y=Cors_PR, xlab='log(lambda)', ylab='Prediction Corr.'
 ```
 
 <p align="left">
-    <img src="https://github.com/QuantGen/GPTL/blob/main/man/plots/E1_PR.png" alt="Description" width="400">
+    <img src="https://github.com/QuantGen/GPTL/blob/development/man/plots/E1_PR.png" alt="Description" width="400">
 </p>
 
 We then re-estimate the PGS effects using both the training and calibrating sets, with the optimal shrinkage parameter, and evaluate the final prediction accuracy in the testing set.
@@ -189,4 +189,4 @@ Cor_BMM
 | TL-PR | 0.5210 |
 | TL-BMM | 0.5242 |
 
-[Back to Homepage](https://github.com/QuantGen/GPTL/blob/main/README.md)
+[Back to Homepage](https://github.com/QuantGen/GPTL/blob/development/README.md)
