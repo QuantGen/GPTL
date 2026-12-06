@@ -26,9 +26,9 @@ Do not introduce alternate spellings such as `niter`, `learning_rate`,
 
 | Parameter | Meaning | Typical form | Used by |
 |---|---|---|---|
-| `X` | Target-population genotype/design matrix. Rows are individuals and columns are variants. | Numeric matrix, `n` × `p` | `GDXy`, `GDXy2`, `GD.CV`, `GD.CV.ES`, `GD.ES.CV.SS` |
+| `X` | Target-population genotype/design matrix. Rows are individuals and columns are variants. | Numeric matrix, `n` × `p` | `GD`,`GD.data`, `GD.CV`, `GD.CV.ES`, `GD.ES.CV.SS` |
 | `y` | Target-population phenotype/response vector. | Numeric vector of length `n` | Functions that take individual-level data |
-| `XX` | Cross-product matrix `X'X`. | `p` × `p` matrix or sparse matrix | `GD`, `PR`, `BMM`, `getCor` |
+| `XX` | Cross-product matrix `X'X`. | `p` × `p` matrix or sparse matrix |`GD`, `GD.SS`, `PR`, `BMM`, `getCor` |
 | `Xy` | Cross-product vector `X'y`. | Numeric vector or one-column matrix of length `p` | `GD`, `PR`, `BMM`, `getCor` |
 | `yy` | Phenotype cross-product `y'y`. | Numeric scalar | `getCor` |
 | `B` | Matrix of prior effect estimates. Each row is a variant and each column is a prior source or mixture component. | `p` × `k` matrix | `BMM`, `BMM_Block`, `getSS`, `getCor` |
