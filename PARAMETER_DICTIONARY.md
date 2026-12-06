@@ -44,14 +44,14 @@ Variant IDs should be stored as row names and column names where applicable.
 | `n` | Target-population sample size used by the model. | Positive integer or effective sample size | `BMM`, `GD.Auto.ErrVar`, `getSS` output |
 | `my` | Mean of the target phenotype. | Numeric scalar | `BMM`, `BMM_Block` |
 | `vy` | Variance of the target phenotype. | Positive numeric scalar | `BMM`, `BMM_Block` |
-| `nIter` | Number of optimization or sampling iterations. | Positive integer | `GD`, `BMM`, `PR`, `GDXy2` |
+| `nIter` | Number of optimization or sampling iterations. | Positive integer | `GD`,`GD.data`, `GD.SS`,  `BMM`, `PR` |
 | `maxIter` | Maximum number of iterations before an algorithm stops. | Positive integer | Automatic stopping and coordinate-descent functions |
 | `learningRate` | Step size used by gradient descent. | Positive numeric scalar | `GD`, `GD.data`, `GD.SS`, `GD.CV.ES`, automatic GD helpers 
 | `lambda` | Shrinkage or ridge-penalty parameter. | Numeric scalar or vector | `GD`, `PR`, GD helpers |
 | `nLambda` | Number of penalty values to generate when `lambda` is not supplied. | Positive integer | `PR` |
 | `alpha` | Elastic-net mixing parameter: `0` is ridge and `1` is lasso. | Numeric value in `[0, 1]` | `PR` |
 | `convThreshold` | Convergence tolerance for iterative coordinate descent. | Small positive numeric scalar | `PR` |
-| `returnPath` | Whether to return the full sequence of effect estimates across iterations. | Logical | `GD`, `PR`, `GDXy2` |
+| `returnPath` | Whether to return the full sequence of effect estimates across iterations. | Logical | `GD`, `GD.data`, `GD.SS`, `PR` |
 | `verbose` | Whether to print progress or diagnostic messages. | Logical | Most fitting functions |
 | `tol` | Numerical convergence tolerance for a lower-level solver. | Small positive numeric scalar | `fitLSYS` |
 
