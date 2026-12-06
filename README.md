@@ -90,8 +90,8 @@ We provide below two links to human LD reference panels derived using All of Us 
 
 ## Examples
 
-- **[1. GPTL using individual genotype-phenotype data](https://github.com/QuantGen/GPTL/blob/main/man/Example_Individual_Data.md)**
-- **[2. GPTL using LD reference panel and GWAS results](https://github.com/QuantGen/GPTL/blob/main/man/Example_LD_GWAS.md)**
+- **[1. GPTL using individual genotype-phenotype data](https://github.com/QuantGen/GPTL/blob/development/man/Example_Individual_Data.md)**
+- **[2. GPTL using LD reference panel and GWAS results](https://github.com/QuantGen/GPTL/blob/development/man/Example_LD_GWAS.md)**
 
 ## System Requirements
 
