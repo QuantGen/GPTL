@@ -76,10 +76,10 @@ Variant IDs should be stored as row names and column names where applicable.
 
 | Parameter | Meaning | Typical form | Used by |
 |---|---|---|---|
-| `centerX` | Whether to center the columns of `X`. | Logical | `GDXy`, `GD.CV.ES`, `GD.ES.CV.SS` |
-| `scaleX` | Whether to scale the columns of `X`. | Logical | `GDXy`, `GD.CV.ES`, `GD.ES.CV.SS` |
-| `earlyStop` | Whether to stop gradient descent based on an improvement criterion before `maxIter` or `nIter`. | Logical | `GDXy`, `GDXy2` |
-| `pctChangeRSS` | Relative change in residual sum of squares used as an early-stopping threshold. | Non-negative numeric scalar | `GDXy`, `GDXy2`, `GD.Auto.RSS` |
+| `centerX` | Whether to center the columns of `X`. | Logical | `GD`,`GD.data`, `GD.CV.ES`, `GD.ES.CV.SS` |
+| `scaleX` | Whether to scale the columns of `X`. | Logical | `GD`,`GD.data`, `GD.CV.ES`, `GD.ES.CV.SS` |
+| `earlyStop` | Whether to stop gradient descent based on an improvement criterion before `maxIter` or `nIter`. | Logical | `GD.data` |
+| `pctChangeRSS` | Relative change in residual sum of squares used as an early-stopping threshold. | Non-negative numeric scalar | `GD.data`, `GD.Auto.RSS` |
 | `nTst` | Number of observations assigned to the test set in repeated cross-validation. | Positive integer | `GD.CV` |
 | `nRep` | Number of repeated train/test splits. | Positive integer | `GD.CV` |
 | `seed` | Random-number seed used to make resampling reproducible. | Integer or `NULL` | `GD.CV` |
