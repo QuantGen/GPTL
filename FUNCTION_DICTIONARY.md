@@ -23,9 +23,9 @@ that their old interfaces or results remain compatible with the active API.
 
 | Function | Purpose | Main inputs / outputs | Source |
 |---|---|---|---|
-| `GD` | Fits target-population effects by gradient descent from original data or sufficient statistics. | `X`, `y` or `XX`, `Xy`, optional prior effects `b`; returns effects or an iteration path. | [`R/GD.R`](R/GD.R) |
-| `GDXy` | Convenience wrapper that accepts individual-level `X` and `y`, constructs `XX` and `Xy`, and calls `GD` or automatic RSS stopping. | `X`, `y`, preprocessing flags, and GD arguments; returns the corresponding GD result. | [`R/GDXy.R`](R/GDXy.R) |
-| `GDXy2` | Direct individual-level gradient-descent implementation with optional early stopping. | `X`, `y`, optional `b`; returns final effects or an effect path. | [`R/GDXy2.R`](R/GDXy2.R) |
+| `GD` | Fits target-population effects by gradient descent from individual level data or sufficient statistics. | `X`, `y` or `XX`, `Xy`, optional prior effects `b`; returns effects or an iteration path. | [`R/GD.R`](R/GD.R) |
+| `GD.data` | Fits target-population effects by gradient descent using  individual-level data `X` and `y`. | `X`, `y`, preprocessing flags, and GD arguments; returns the corresponding GD result. | [`R/GD.data.R`](R/GD.data.R) |
+| `GD.SS` | Fits target-population effects by gradient descent using sufficient statistics. | `XX`, `Xy`, optional `b`; returns final effects or an effect path. | [`R/GD.SS.R`](R/GD.SS.R) |
 | `PR` | Fits penalized regression with shrinkage toward prior effects; `alpha=0` is ridge and `alpha=1` is lasso. | `XX`, `Xy`, `b`, `lambda`, `alpha`; returns penalized-effect paths and convergence information. | [`R/PR.R`](R/PR.R) |
 | `BMM` | Gibbs sampler for Bayesian transfer learning with a finite mixture prior. | `XX`, `Xy`, prior matrix `B`, `my`, `vy`, `n`, and MCMC/prior controls; returns posterior effects and variance summaries. | [`R/BMM.R`](R/BMM.R) |
 | `GD.CV` | Repeated random train/test evaluation of gradient descent using prediction correlation. | Individual-level `X`, `y`, split controls, and GD arguments; returns a correlation matrix over repetitions and iterations. | [`R/GD.CV.R`](R/GD.CV.R) |
