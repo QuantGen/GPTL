@@ -4,9 +4,9 @@ License: MIT + file LICENSE
 Title: Genomic Prediction using Transfer Learning
 Description: An R package that implements several methods for Genomic Prediction Using Transfer Learning.
 Authors@R: c(
-    person("Hao", "Wu", email = "wuhao12@msu.edu", role = c("aut", "cre"), comment = c(ORCID = "0000-0001-7570-190X")),
+    person("Hao", "Wu", email = "hwuwu95@gmail.com", role = c("aut", "cre"), comment = c(ORCID = "0000-0001-7570-190X")),
     person("Gustavo", "de los Campos", email = "gustavoc@msu.edu", role = c("aut")))
-Depends: R (>= 3.0.0)
+Depends: R (>= 3.5.0)
 Imports: methods, Matrix
 Suggests: BGLR, remotes
 URL: https://github.com/QuantGen/GPTL
