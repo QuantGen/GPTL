@@ -46,7 +46,7 @@ Variant IDs should be stored as row names and column names where applicable.
 | `vy` | Variance of the target phenotype. | Positive numeric scalar | `BMM`, `BMM_Block` |
 | `nIter` | Number of optimization or sampling iterations. | Positive integer | `GD`, `BMM`, `PR`, `GDXy2` |
 | `maxIter` | Maximum number of iterations before an algorithm stops. | Positive integer | Automatic stopping and coordinate-descent functions |
-| `learningRate` | Step size used by gradient descent. | Positive numeric scalar | `GD`, `GDXy`, `GD.CV.ES`, automatic GD helpers |
+| `learningRate` | Step size used by gradient descent. | Positive numeric scalar | `GD`, `GD.data`, `GD.SS`, `GD.CV.ES`, automatic GD helpers 
 | `lambda` | Shrinkage or ridge-penalty parameter. | Numeric scalar or vector | `GD`, `PR`, GD helpers |
 | `nLambda` | Number of penalty values to generate when `lambda` is not supplied. | Positive integer | `PR` |
 | `alpha` | Elastic-net mixing parameter: `0` is ridge and `1` is lasso. | Numeric value in `[0, 1]` | `PR` |
