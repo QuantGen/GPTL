@@ -56,8 +56,8 @@ being developed.
 
 | Function | Purpose | Source |
 |---|---|---|
-| `GD.Auto.RSS` | Gradient descent with automatic stopping based on relative RSS change. | [`developing/GD.Auto.RSS.R`](developing/GD.Auto.RSS.R) |
-| `GD.Auto.ErrVar` | Gradient descent with stopping diagnostics based on estimated error variance and its change. | [`developing/GD.Auto.ErrVar.R`](developing/GD.Auto.ErrVar.R) |
+| `GD.Auto.RSS` | Gradient descent with automatic stopping based on relative RSS change. | [`developing/GD.Auto.RSS.R`](inst/developing/GD.Auto.RSS.R) |
+| `GD.Auto.ErrVar` | Gradient descent with stopping diagnostics based on estimated error variance and its change. | [`developing/GD.Auto.ErrVar.R`](inst/developing/GD.Auto.ErrVar.R) |
 
 ## Archived functions
 
