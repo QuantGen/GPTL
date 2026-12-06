@@ -63,7 +63,7 @@ table(PHENO.Target$sets)
 
 `GENO.Source` and `PHENO.Source` consist of genotype and phenotype data for the source population (346 samples, 1270 variants). `GENO.Target` and `PHENO.Target` consist of genotype and phenotype data for the target population (253 samples, 1270 variants), with samples splitted into 3 sets, marking in `PHENO.Target`.
 
-The above-generated data sets are saved in `Ind_DemoData.RData`, and can be loaded by `data(Ind_DemoData)` with the `GPTL` package. Example pipeline using this demo data can be found [here](https://github.com/QuantGen/GPTL/blob/main/man/Example_Individual_Data.md)
+The above-generated data sets are saved in `Ind_DemoData.RData`, and can be loaded by `data(Ind_DemoData)` with the `GPTL` package. Example pipeline using this demo data can be found [here](https://github.com/QuantGen/GPTL/blob/development/man/Example_Individual_Data.md)
 
 ```R
 save(GENO.Source, PHENO.Source, GENO.Target, PHENO.Target, file='Ind_DemoData.RData')
@@ -81,7 +81,7 @@ We define LD block boundaries and generate the sparse LD reference matrix for th
 
 ```R
 library(Matrix)
-source('https://raw.githubusercontent.com/QuantGen/GPTL/refs/heads/main/misc/getBlock.R')
+source('https://raw.githubusercontent.com/QuantGen/GPTL/refs/heads/development/misc/getBlock.R')
 
 Z=scale(GENO.Target,center=TRUE,scale=TRUE)
 COR=crossprod(Z)/(nrow(Z)-1)
@@ -116,10 +116,10 @@ PHENO.Target=PHENO.Target[PHENO.Target$sets!='trn',]
 
 `PRIOR`, `LD`, and `GWAS` consist of prior estimates from the source population, LD reference panel and GWAS summary statistics from the target population. `GENO.Target` and `PHENO.Target` consist of genotype and phenotype data for the target population (151 samples, 1270 variants), with samples splitted into calibrating and testing sets, marking in `PHENO.Target`.
 
-The above-generated data sets are saved in `Sum_DemoData.RData`, and can be loaded by `data(Sum_DemoData)` with the `GPTL` package. Example pipeline using this demo data can be found [here](https://github.com/QuantGen/GPTL/blob/main/man/Example_LD_GWAS.md)
+The above-generated data sets are saved in `Sum_DemoData.RData`, and can be loaded by `data(Sum_DemoData)` with the `GPTL` package. Example pipeline using this demo data can be found [here](https://github.com/QuantGen/GPTL/blob/development/man/Example_LD_GWAS.md)
 
 ```R
 save(PRIOR, LD, GWAS, GENO.Target, PHENO.Target, file='Sum_DemoData.RData')
 ```
 
-[Back to Homepage](https://github.com/QuantGen/GPTL/blob/main/README.md)
+[Back to Homepage](https://github.com/QuantGen/GPTL/blob/development/README.md)
