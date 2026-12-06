@@ -23,7 +23,7 @@ that their old interfaces or results remain compatible with the active API.
 
 | Function | Purpose | Main inputs / outputs | Source |
 |---|---|---|---|
-| `GD` | Fits target-population effects by gradient descent from sufficient statistics. | `XX`, `Xy`, optional prior effects `b`; returns effects or an iteration path. | [`R/GD.R`](R/GD.R) |
+| `GD` | Fits target-population effects by gradient descent from original data or sufficient statistics. | `X`, `y` or `XX`, `Xy`, optional prior effects `b`; returns effects or an iteration path. | [`R/GD.R`](R/GD.R) |
 | `GDXy` | Convenience wrapper that accepts individual-level `X` and `y`, constructs `XX` and `Xy`, and calls `GD` or automatic RSS stopping. | `X`, `y`, preprocessing flags, and GD arguments; returns the corresponding GD result. | [`R/GDXy.R`](R/GDXy.R) |
 | `GDXy2` | Direct individual-level gradient-descent implementation with optional early stopping. | `X`, `y`, optional `b`; returns final effects or an effect path. | [`R/GDXy2.R`](R/GDXy2.R) |
 | `PR` | Fits penalized regression with shrinkage toward prior effects; `alpha=0` is ridge and `alpha=1` is lasso. | `XX`, `Xy`, `b`, `lambda`, `alpha`; returns penalized-effect paths and convergence information. | [`R/PR.R`](R/PR.R) |
