@@ -82,8 +82,8 @@ being developed.
 
 | Function | Historical purpose | Source |
 |---|---|---|
-| `GD.CV.ES` | Gradient descent with early stopping based on prediction correlation on a supplied test set. | `X_trn`, `y_trn`, `X_tst`, `y_tst`; returns the selected effect estimate and stopping iteration. | [`R/GD.CV.ES.R`](R/GD.CV.ES.R) |
-| `GD.ES.CV.SS` | Early-stopping gradient descent using one train/test split while building sufficient statistics from the training data. | `X`, `y`, training indices `trn`, preprocessing and GD controls; returns fitted effects and stopping information. | [`R/GD.ES.CV.SS.R`](R/GD.ES.CV.SS.R) |
+| `GD.CV.ES` | Gradient descent with early stopping based on prediction correlation on a supplied test set. | [`inst/archive/GD.CV.ES.R`](inst/archive/GD.CV.ES.R) |
+| `GD.ES.CV.SS` | Early-stopping gradient descent using one train/test split while building sufficient statistics from the training data. | [`inst/archive/GD.ES.CV.SS.R`](inst/archive/GD.ES.CV.SS.R) |
 | `GD.CV` | Earlier fold-based cross-validation implementation with configurable accuracy function and lambda values. | [`archive/GD.CV.R`](archive/GD.CV.R) |
 | `GD.Full` | Earlier full gradient-descent implementation using sufficient statistics. | [`archive/GD.Full.R`](archive/GD.Full.R) |
 | `GD.ld` | Earlier gradient descent workflow starting from LD and GWAS data. | [`archive/GD_archive.R`](archive/GD_archive.R) |
