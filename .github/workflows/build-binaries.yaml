@@ -6,7 +6,15 @@ on:
   push:
     branches:
       - development
-
+    paths:
+      - 'R/**'
+      - 'src/**'
+      - 'DESCRIPTION'
+      - 'NAMESPACE'
+      - 'data/**'
+      - 'inst/**'
+      - '.github/workflows/build-binaries.yaml'
+      
 permissions:
   contents: read
 
