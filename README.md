@@ -23,7 +23,7 @@ Installation from GitHub directly requires that the user has the required compil
 
 **First**, download OS specific pre-compiled files from [here](https://github.com/QuantGen/GPTL/actions/runs/46479227390#artifacts).
 
-**Second**, use the binary option in `install.pacakges()`.
+**Second**, use the binary option in `install.packages()`.
 
 ```r 
  install.packages("path/to/package_file.zip", repos = NULL, type = "binary")
