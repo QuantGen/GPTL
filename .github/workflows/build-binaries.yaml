@@ -63,3 +63,34 @@ jobs:
             *.zip
             *.tgz
           if-no-files-found: error
+          
+      - name: Prepare release files
+        shell: bash
+        run: |
+          mkdir release
+
+          for f in *.zip *.tgz; do
+            [ -f "$f" ] || continue
+            
+            case "$f" in
+              *.zip)
+                cp "$f" release/GPTL-windows.zip
+                ;;
+              *.tgz)
+                cp "$f" release/GPTL-macos.tgz
+                ;;
+            esac
+        done
+    
+    - name: Update latest-dev release
+      if: matrix.os == 'windows-latest'
+      uses: softprops/action-gh-release@v2
+      with:
+        tag_name: latest-dev
+        name: GPTL Development Build
+        prerelease: true
+        make_latest: false
+        files: release/*
+        overwrite_files: true
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
