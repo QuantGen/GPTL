@@ -1,0 +1,57 @@
+
+name: Build GPTL binaries
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - development
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - windows-latest
+          - macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: development
+
+      - name: Set up R
+        uses: r-lib/actions/setup-r@v2
+
+      - name: Install dependencies
+        uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          needs: |
+            install
+          dependencies: '"hard"'
+
+      - name: Build source package
+        shell: bash
+        run: R CMD build .
+
+      - name: Build binary package
+        shell: bash
+        run: |
+          R CMD INSTALL --build GPTL_*.tar.gz
+
+      - name: Upload binary package
+        uses: actions/upload-artifact@v4
+        with:
+          name: GPTL-binary-${{ matrix.os }}
+          path: |
+            *.zip
+            *.tgz
+          if-no-files-found: error
