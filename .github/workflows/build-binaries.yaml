@@ -1,18 +1,32 @@
 
-name: Build GPTL binaries
+name: Build GPTL binaries - Main
 
 on:
-  push:
-    branches: [main]
-    tags: ['v*']
   workflow_dispatch:
+
+  push:
+    branches:
+      - main
+    paths:
+      - 'R/**'
+      - 'src/**'
+      - 'DESCRIPTION'
+      - 'NAMESPACE'
+      - 'data/**'
+      - 'inst/**'
+      - '.github/workflows/build-binaries.yaml'
 
 permissions:
   contents: write
 
 jobs:
+
+  # ==========================================
+  # 1. Build Windows and macOS binaries
+  # ==========================================
   build:
     name: Build on ${{ matrix.os }}
+
     runs-on: ${{ matrix.os }}
 
     strategy:
@@ -21,46 +35,94 @@ jobs:
         os:
           - windows-latest
           - macos-latest
-          - ubuntu-latest
 
     steps:
-      - name: Check out GPTL
+
+      - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Set up R
         uses: r-lib/actions/setup-r@v2
 
-      - name: Install package dependencies
+      - name: Install dependencies
         uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          needs: check
+          needs: install
+          dependencies: '"hard"'
+
+      - name: Build source package
+        shell: bash
+        run: R CMD build .
 
       - name: Build binary package
         shell: bash
         run: |
-          R CMD INSTALL --build .
+          R CMD INSTALL --build GPTL_*.tar.gz
 
-      - name: Upload binary
+      # Keep downloadable workflow artifacts
+      - name: Upload binary package
         uses: actions/upload-artifact@v4
         with:
-          name: GPTL-${{ matrix.os }}
-          path: GPTL_*
+          name: GPTL-binary-${{ matrix.os }}
+          path: |
+            *.zip
+            *.tgz
           if-no-files-found: error
 
-  release:
-    name: Publish binaries
+  # ==========================================
+  # 2. Publish stable release
+  # ==========================================
+  publish:
+    name: Publish latest release
+
     needs: build
-    if: startsWith(github.ref, 'refs/tags/')
+
     runs-on: ubuntu-latest
 
     steps:
-      - name: Download binaries
+
+      - name: Download Windows binaries
         uses: actions/download-artifact@v4
         with:
-          path: release-assets
-          merge-multiple: true
+          name: GPTL-binary-windows-latest
+          path: release
 
-      - name: Publish GitHub Release
+      - name: Rename Windows binary
+        shell: bash
+        run: |
+          cd release
+          file=$(find . -maxdepth 1 -name '*.zip' -print -quit)
+          test -n "$file"
+          mv "$file" GPTL-windows.zip
+
+      - name: Download macOS binaries
+        uses: actions/download-artifact@v4
+        with:
+          name: GPTL-binary-macos-latest
+          path: release
+
+      - name: Rename macOS binary
+        shell: bash
+        run: |
+          cd release
+          file=$(find . -maxdepth 1 -name '*.tgz' -print -quit)
+          test -n "$file"
+          mv "$file" GPTL-macos.tgz
+
+      - name: Update latest release
         uses: softprops/action-gh-release@v2
         with:
-          files: release-assets/*
+          tag_name: latest
+          name: GPTL Latest Stable Build
+          prerelease: false
+          make_latest: true
+          files: |
+            release/GPTL-windows.zip
+            release/GPTL-macos.tgz
+          overwrite_files: true
+          fail_on_unmatched_files: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  
