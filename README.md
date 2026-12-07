@@ -51,20 +51,20 @@ required compilers installed. If direct installation from GitHub
 fails because you lack such compilers, 
 you can install the package from the binary files
 
-**First**, download OS specific pre-compiled files from [here](https://github.com/QuantGen/GPTL/actions/runs/47725661155#artifacts).
+**First**, download OS specific pre-compiled files from [here](https://github.com/QuantGen/GPTL/releases/tag/latest-dev).
 
 **Second**, use the binary option in `install.packages()`. 
 
 For Windows:
 
 ```r 
- install.packages("path/to/package_file.zip", repos = NULL, type = "binary")
+ install.packages("path/to/GPTL-windows.zip", repos = NULL, type = "binary")
 ```
 
 For macOs:
 
 ```r 
- install.packages("path/to/package_file.tgz", repos = NULL, type = "binary")
+ install.packages("path/to/GPTL-macos.tgz", repos = NULL, type = "binary")
 ```
 
 Please note that the development version is under active development and may contain experimental features or changes that are not backward compatible with previous releases.
