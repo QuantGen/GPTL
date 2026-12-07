@@ -11,7 +11,7 @@ Please cite [Wu et. al](https://doi.org/10.1038/s41467-026-68696-7) for the GPTL
 
 ## Installation
 
-#### Install the package from GitHub**
+#### Install the package from GitHub
 
 ```R
 # install.packages("remotes")
